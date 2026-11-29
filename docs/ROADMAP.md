@@ -99,3 +99,9 @@ No feature is marked ready because a screen exists or a build passes. Each featu
 
 - Workflow evidence: https://github.com/SilverCrow2323/PSBBV-Media/actions/runs/46179970482.
 - The node-identity contract and host catalogue validation passed on `5259421`. This does not prove media decoding/playback on Vita; retain the explicit playback-completion and device integration gates.
+
+
+## Core contract v1 synchronization — 2026-11-29
+
+- Linked the Media node to PSBBV Core's versioned manifest/lifecycle contract.
+- Added identity regression coverage for manifest schema version, Core API version and node semantic version. The pinned schema remains byte-identical to the Core contract copy; media catalog persistence, playback adapters and physical Vita validation remain separate gates.
