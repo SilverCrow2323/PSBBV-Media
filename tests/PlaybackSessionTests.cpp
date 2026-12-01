@@ -26,6 +26,8 @@ int main() {
     assert(finished.complete() == PlaybackError::None);
     assert(finished.state() == PlaybackState::Completed);
     assert(finished.position() == finished.duration());
+    assert(finished.fail() == PlaybackError::InvalidTransition);
+    assert(finished.state() == PlaybackState::Completed);
     assert(finished.pause() == PlaybackError::InvalidTransition);
     assert(finished.seek(1000) == PlaybackError::InvalidTransition);
     assert(finished.beginResolve() == PlaybackError::None);
