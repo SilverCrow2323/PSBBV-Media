@@ -42,6 +42,8 @@ jobs:
         run: python tests/validate_manifest.py
       - name: Validate node identity and readiness
         run: python tests/test_node_identity.py
+      - name: Validate capability and permission scope
+        run: python tests/test_capability_scope.py
       - name: Build and run host catalogue tests
         run: |
           cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
