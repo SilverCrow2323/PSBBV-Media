@@ -37,7 +37,8 @@ PlaybackError PlaybackSession::complete() noexcept {
     return PlaybackError::None;
 }
 PlaybackError PlaybackSession::fail() noexcept {
-    if (state_ == PlaybackState::Idle || state_ == PlaybackState::Stopped || state_ == PlaybackState::Error)
+    if (state_ == PlaybackState::Idle || state_ == PlaybackState::Stopped ||
+        state_ == PlaybackState::Completed || state_ == PlaybackState::Error)
         return PlaybackError::InvalidTransition;
     state_ = PlaybackState::Error; return PlaybackError::None;
 }
