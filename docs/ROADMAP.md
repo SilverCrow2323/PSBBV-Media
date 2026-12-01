@@ -88,3 +88,11 @@ No feature is marked ready because a screen exists or a build passes. Each featu
 ---
 
 **SPDW FACTORY** · Progress you can verify.
+
+
+## 2026-12-01 — terminal playback state integrity
+
+- [x] Prevent an asynchronous failure callback from changing a Completed session into Error.
+- [x] Preserve the completed position/duration state and reject post-completion failure transitions.
+- [x] Add a host regression for the terminal-state invariant.
+- [ ] Keep decoder/player integration and physical Vita playback validation as separate release gates.
