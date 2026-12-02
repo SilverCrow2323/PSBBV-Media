@@ -88,3 +88,42 @@ No feature is marked ready because a screen exists or a build passes. Each featu
 ---
 
 **SPDW FACTORY** · Progress you can verify.
+
+## Evening integration evidence — 2026-11-28
+
+- Verified [Media node validation #46124354774](https://github.com/SilverCrow2323/PSBBV-Media/actions/runs/46124354774) on `400a69b`.
+- The manifest/schema validation passed. The separate playback-completion implementation remains in PR #3 and its own host test run.
+- Remaining gate: integrate against the Core lifecycle and validate playback state transitions on Vita; no physical playback test is claimed.
+
+## Release readiness verification — 2026-11-28
+
+- Workflow evidence: https://github.com/SilverCrow2323/PSBBV-Media/actions/runs/46179970482.
+- The node-identity contract and host catalogue validation passed on `5259421`. This does not prove media decoding/playback on Vita; retain the explicit playback-completion and device integration gates.
+
+
+## Core contract v1 synchronization — 2026-11-29
+
+- Linked the Media node to PSBBV Core's versioned manifest/lifecycle contract.
+- Added identity regression coverage for manifest schema version, Core API version and node semantic version. The pinned schema remains byte-identical to the Core contract copy; media catalog persistence, playback adapters and physical Vita validation remain separate gates.
+
+## 2026-12-01 — node capability and permission boundary
+
+- [x] Document the exact Core/node ownership boundary and the current least-privilege permission allowlist.
+- [x] Add a host test for node identity, Vita built-in target, unique capabilities, domain-scoped capability names and reviewed permission scope.
+- [x] Run the boundary test in the node's manifest validation workflow.
+- [ ] Implement and qualify the built-in Core adapter; keep availability planned until VitaSDK and physical Vita evidence exists.
+
+
+## 2026-12-01 — federated schema snapshot lock
+
+- [x] Pin the local manifest schema to the shared Core Git blob 847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f.
+- [x] Add a host regression that fails if this repository's schema copy drifts from the coordinated snapshot.
+- [ ] Update Core and all six nodes together for any future schema revision; keep manifest, API and implementation versions distinct.
+
+
+## 2026-12-02 — coordinated PSBBV schema snapshot
+
+- [x] Record the coordinated v1 schema snapshot shared by Core and all six capability nodes (Git blob SHA-1: `847b0c44fb8a36c7f6d7f35db7d0e6d92de5477f`).
+- [x] Add a standard-library regression test that computes the Git blob identity from the checked-in bytes and fails on local schema drift.
+- [ ] When the schema changes, update Core and all six node copies and their expected snapshot digest in one reviewed integration cycle.
+- [ ] Complete runtime registration and physical Vita validation separately; schema parity does not prove node implementation readiness.
